@@ -3,7 +3,7 @@
 A free, unofficial editor for the **Alesis Strike / Strike Pro** drum module that runs in your web browser.
 It is laid out like the Alesis Strike Editor and adds live MIDI tools, a practice mode, and a **firmware patcher** that builds **Strike MOD FW**, an unofficial firmware mod for the Strike Pro.
 
-**Current release:** Strike Companion **v1.57** · Strike MOD FW **0.9.2-beta**
+**Current release:** Strike Companion **v1.58** · Strike MOD FW **0.9.4-beta**
 
 > **Not affiliated with, endorsed by or supported by Alesis or inMusic.** Alesis and Strike are trademarks of their owners.
 > File formats were worked out independently, for compatibility. Use at your own risk and keep backups.
@@ -19,6 +19,8 @@ It is laid out like the Alesis Strike Editor and adds live MIDI tools, a practic
 - **Live tools**: hi-hat pedal meter (CC 4) with zones, pad hit meters, MIDI log saved in MIDI-OX format, log analysis, and the trigger-settings dump (SysEx 0x0D): receive, edit, save as .syx, send.
 - **Firmware patcher** (Tools menu): builds Strike MOD FW from **your own** official Alesis v1.5 update files. See below.
 - **Kit Screen Creator** (Tools menu): design the module's kit picture and pad lights for the firmware mod.
+- **Kit layout** (Tools menu): every cable, input and trigger setting in one table, link / unlink cables, **Auto setup** of the trigger settings, a **Live pad view** and a **Crosstalk check** (the live tools need Strike MOD FW with PC link).
+- **Copy to internal**: copy an SD-card kit and its sounds to the module's internal drive, where kits load a bit faster (8–10 kits fit, depending on size).
 - Undo / redo, a list of every change before you save, and backups of files it overwrites.
 
 Preset (internal) content is never written. New and edited kits and instruments are saved to the module's SD card.
@@ -34,7 +36,16 @@ Features, each of which can be left out:
 - **LOADING box**: shows loaded / total MB until the whole kit is in memory (red until playable, then blue)
 - **Faster instrument changes**: no 2-minute full kit reload when sample memory fills up
 - **Kick Rim**: the kick jack's ring (K2H) as its own pad
-- "MOD 0.9.2 BETA" label on the home screen
+- **PC link and live trigger data** for Strike Companion's Auto setup, Live pad view and Crosstalk check
+- **SPLIT**: an unlinked cable (e.g. a splash on a tom rim input) plays as two separate pads
+- **Sensitivity past 99** for weak pads
+- **LIVE threshold**: one knob raises every piezo pad's threshold against stage vibration
+- **AUTO pad calibration** on the module: 5 guided steps per pad, with UNDO
+- **BLEED**: a hit on one pad also plays chosen other pads (e.g. snare wires buzzing from a tom)
+- **Layer velocity curves**: a separate velocity curve for layers A and B
+- **Loading bar on the KITS list**
+- **>INT**: copy an SD-card kit to the internal drive on the module itself
+- "MOD 0.9.4 BETA" label on the home screen
 
 Step-by-step instructions: **[User Guide](docs/USER_GUIDE.md)**.
 
@@ -43,6 +54,14 @@ Step-by-step instructions: **[User Guide](docs/USER_GUIDE.md)**.
 ### On the module
 | | |
 |---|---|
+| ![Kit screen](docs/images/module_kitscreen.png) | ![Pad trigger page keys](docs/images/module_trigger_keys.png) |
+| **Kit screen** with the MOD 0.9.4 BETA label (the *Example: 7 cymbals* layout) | **Pad trigger page**: AUTO, BLEED and LIVE keys, and SPLIT shown for a split cable |
+| ![AUTO calibration done](docs/images/module_auto.png) | ![BLEED page](docs/images/module_bleed.png) |
+| **AUTO**: the five steps, then old and new values | **BLEED**: which pads a hit also plays, and how loud |
+| ![LIVE threshold](docs/images/module_live.png) | ![KITS list loading bar](docs/images/module_kits_loadbar.png) |
+| **LIVE threshold**: one knob for all pads | **KITS list**: loading bar at the top right |
+| ![>INT key](docs/images/module_int_key.png) | ![Copying a kit to the internal drive](docs/images/module_int_copy.png) |
+| **>INT** key in the USER view of the KITS list | Copying a kit to the internal drive |
 | ![HiHat page](docs/images/module_hihat.jpg) | ![Pad trigger page with CAL / OUT meters](docs/images/module_pad_meters.jpg) |
 | **HiHat page** (photo): OPEN / CLOSED calibration knobs, RESET key and live CAL / OUT pedal meters | **Pad trigger page** (photo): CAL = how hard the pad was hit, OUT = velocity after the curve |
 | ![Kick Rim trigger page](docs/images/module_kick_rim.jpg) | ![Kit screen](docs/images/illus_kitscreen.png) |
@@ -50,7 +69,7 @@ Step-by-step instructions: **[User Guide](docs/USER_GUIDE.md)**.
 | ![LOADING box, red](docs/images/illus_loading_red.png) | ![LOADING box, blue](docs/images/illus_loading.png) |
 | **LOADING box**: red until the kit is playable | **Blue** once soft hits play; the box closes when the whole kit is loaded |
 
-The kit screen and LOADING box pictures are illustrations drawn from the firmware's own layout and colours; the trigger pages are photos of the module.
+Pictures marked *photo* are photos of the module. The 0.9.4 screens are from a screen simulator that runs the module's own drawing code with the patched firmware (some values are example data). The LOADING box pictures are illustrations drawn from the firmware's own layout and colours.
 
 ### Strike Companion
 | | |
@@ -59,6 +78,8 @@ The kit screen and LOADING box pictures are illustrations drawn from the firmwar
 | **Instrument Editor**: velocity layers, hi-hat pedal positions and samples | **Kit Screen Creator**: your own layout and pad lights |
 | ![Live monitor](docs/images/companion_live.png) | ![Practice](docs/images/companion_practice.png) |
 | **Live monitor**: hi-hat pedal trace, pad hit meters, MIDI log | **Practice**: play along to a drum score, with timing scores |
+| ![Kit layout](docs/images/companion_kit_layout.png) | ![Auto setup](docs/images/companion_auto_setup.png) |
+| **Kit layout**: cables, inputs and every trigger setting; unlinked cables for SPLIT | **Auto setup**: noise check, pad test, proposed settings |
 | ![Firmware patcher](docs/images/patcher_top.png) | ![Choose features](docs/images/patcher_features.png) |
 | **Firmware patcher**: builds the mod from your own v1.5 files | Choose which features to build in |
 
@@ -77,7 +98,7 @@ For the firmware mod, follow the **[User Guide](docs/USER_GUIDE.md)**.
 
 | Module | Editor | Firmware mod |
 |---|---|---|
-| Strike Pro, firmware v1.5 | Yes | Tested on one module (minimal testing) |
+| Strike Pro, firmware v1.5 | Yes | Each feature tried on one module (minimal testing) |
 | Strike Pro SE | Probably | Probably the same module, not confirmed. Reports welcome. |
 | Strike Kit / Strike MultiPad, other firmware versions | Not tested | Not supported |
 
@@ -101,8 +122,8 @@ This repository contains no Alesis firmware, software, samples or content. You n
 
 ## Versions
 
-- **Strike Companion** (the app): v1.57, shown at the top left of the app.
-- **Strike MOD FW** (the firmware mod it builds): 0.9.2-beta, shown on the module's home screen; 1.0.0 once it is stable. Based on Alesis firmware v1.5.
+- **Strike Companion** (the app): v1.58, shown at the top left of the app.
+- **Strike MOD FW** (the firmware mod it builds): 0.9.4-beta, shown on the module's home screen; 1.0.0 once it is stable. Based on Alesis firmware v1.5.
 
 See [CHANGELOG.md](CHANGELOG.md).
 

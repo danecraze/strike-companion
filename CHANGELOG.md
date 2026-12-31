@@ -1,5 +1,32 @@
 # Changelog
 
+## v1.58 — with Strike MOD FW 0.9.4-beta (2026-12-30)
+
+**New firmware features** (each can be left out in the patcher):
+- **PC link and live trigger data**: the module answers Strike Companion's link test and, while Strike Companion asks for it, sends every hit, the bleed it causes on other pads, and pad noise. Used by Auto setup, the Live pad view, the Crosstalk check and AUTO on the module.
+- **SPLIT**: a cable you unlink on Tools → Kit layout (for example a splash on the Tom 1 rim input) plays as two separate pads, so the tom and the cymbal can sound together. Linked cables work as stock. The pad TRIGGER page shows SPLIT in orange above PIEZO / SWITCH on both inputs of a split cable.
+- **Sensitivity past 99**: the pad SENSITIVITY knob goes on to 127 for pads that can't reach full velocity (100–127 = extra gain, the value shows in red).
+- **LIVE threshold** (F5 on the pad TRIGGER page): one knob raises the threshold of every piezo pad, so stage vibration (bass amps etc.) doesn't trigger pads. One setting for all kits.
+- **AUTO pad calibration** (F3 on the pad TRIGGER page): 5 guided steps (quiet, soft hits, hard hits, crosstalk, done) set sensitivity, threshold, retrigger and XTALK. UNDO puts the old values back.
+- **BLEED** (F4 on the pad TRIGGER page): hits on one pad also play other pads you choose at 0–100 % of the hit's velocity, for example snare wires buzzing when you hit a tom. One set for all kits.
+- **Layer velocity curves**: layers A and B of a pad each get their own velocity curve (VOICE → VEL page, or the Kit Editor), e.g. a "crack" layer that only fades in on hard hits.
+- **Loading bar on the KITS list**: MB left, loaded / total MB and a bar while a kit loads, so you can watch it load without going back to the home screen.
+- **>INT**: on the KITS list (USER view), F2 copies the selected SD-card kit and its sounds to the internal drive, where kits load a bit faster (8–10 kits fit, depending on size). The copy appears in the SD KITS category of the internal (PRESET) kits; the SD card is not changed.
+- Pad meters: a hi-hat stomp filter mutes the soft bow note that a pedal chick can shake out of the bow sensor.
+- MOD label now reads "MOD 0.9.4 BETA".
+
+**Strike Companion**
+- New **Tools → Kit layout** page: every cable, input and trigger setting in one table (receive, open, save, send, revert). Link or unlink each cable for SPLIT. Test link.
+- **Auto setup**: noise check, pad test with a physical check, then proposed trigger settings with Apply and Undo.
+- **Live pad view**: every hit as you play, with threshold, noise and crosstalk marked, and knob changes sent to the module.
+- **Crosstalk check**: which pad shakes which, stray triggers and bumps.
+- **Copy to internal** in the Kit Editor: copies an SD kit to the internal drive over USB.
+- Showing the internal drive on the computer now lets the computer write to it (the Strike Editor's message made it read-only).
+- Kit Screen Creator: outline view and "My picture shows the kit" (only the glows are drawn); which pad lights which piece is now set on the Kit layout page.
+- Kit Editor: layer velocity curves.
+- Firmware patcher: all the new features, quick choices (Kit screen only / App features, stock triggers / Everything).
+- From Marco Antonini: all trigger curves decoded (#5), Copy settings between kits (#6), Practice recognises side-stick, rim shots and ride bell (#7), Save as fix in the Instrument Editor (#8), right-click menu to create folders, copy, delete and move instruments and kits (#9), Search for broken kits (#10).
+
 ## v1.57 — with Strike MOD FW 0.9.2-beta (2026-11-27)
 - Fix: the module could freeze completely (even the power button) when you pressed Back from the kit List view while a kit was still loading. The LOADING box and the pad-page meters no longer ask for a screen refresh while a page is opening.
 - Safer loading: the loader no longer sends screen updates from its own task.

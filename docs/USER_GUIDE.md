@@ -1,6 +1,6 @@
 # Strike MOD FW — User Guide
 
-**Strike MOD FW 0.9.2-beta** · built with **Strike Companion v1.57**
+**Strike MOD FW 0.9.4-beta** · built with **Strike Companion v1.58**
 
 Strike MOD FW is unofficial, community-made firmware for the **Alesis Strike Pro** drum module. It adds features to the official Alesis v1.5 firmware. You build it yourself from your own copy of the official v1.5 update files, in your web browser. Nothing is uploaded anywhere.
 
@@ -39,7 +39,17 @@ Strike MOD FW is unofficial, community-made firmware for the **Alesis Strike Pro
 | **LOADING box**: shows loaded / total MB until the whole kit is in memory | while a kit loads | main app |
 | **Kick Rim**: the kick jack's ring (K2H) can be used as its own pad | VOICE page (Note Chase) and TRIGGER page | main app |
 | **Faster instrument changes**: when sample memory fills up, the kit stays loaded and only unused sounds are dropped | instrument editor, kit changes | main app |
-| **MOD 0.9.2 BETA** label | home screen, top right | main app |
+| **PC link and live trigger data**: lets Strike Companion's Auto setup, Live pad view and Crosstalk check see every hit | while Strike Companion asks for it | main app (+ trigger for the live data) |
+| **SPLIT**: an unlinked cable plays as two separate pads | e.g. a splash on the Tom 1 rim input | trigger |
+| **Sensitivity past 99**: up to 127 for weak pads (shown in red) | each pad's trigger page | main app |
+| **LIVE threshold**: one knob raises every piezo pad's threshold | pad trigger page, **F5** | main app |
+| **AUTO pad calibration**: 5 guided steps per pad | pad trigger page, **F3** | main app + trigger |
+| **BLEED**: a hit also plays other pads you choose | pad trigger page, **F4** | main app |
+| **Layer velocity curves**: a separate curve for layers A and B | VOICE → VEL page | main app |
+| **Loading bar on the KITS list** | KITS list, top right | main app |
+| **>INT**: copy an SD-card kit to the internal drive | KITS list, USER view, **F2** | main app |
+| **Hi-hat stomp filter**: mutes the soft bow note a pedal chick can shake out | how the hi-hat plays | main app |
+| **MOD 0.9.4 BETA** label | home screen, top right | main app |
 
 You choose which features to build in. Each one can be left out.
 
@@ -83,18 +93,21 @@ Open **Tools → Kit Screen Creator**.
 
 ![Kit Screen Creator](images/creator.png)
 
-- **Select** a piece by clicking it, or click its name under *Drums and cymbals*.
+- **Select** a piece by clicking it, or click its name in the list.
 - **Move** it by dragging. Arrow keys move 1 pixel; Shift + arrow moves 5.
 - **Resize** it with the mouse wheel over it, or type a size.
 - **Add / remove / change type**: use the type list with **Add**, or the red **Remove**.
 - **Colours**: drums have a shell and a head colour (**Use on all drums** copies them). Cymbals have a tone.
 - **Background**: the built-in wood floor and mat (choose their colours) or **My picture** with a **Darken** slider.
-- **Which pad lights which piece**: on the right, pick the piece and part (head, rim, bow, edge, bell) for each pad. Tick **Show the hit glows** to preview them. Up to 23 glows fit.
+- **Which pad lights which piece**: click a cable (e.g. Tom 1) under **Cable input** and choose which piece each of its inputs lights. Tick **Show the hit glows** to preview them. Up to 23 glows fit.
+- **Photo mode**: with **My picture**, tick *My picture shows the kit* if your photo already shows a kit. Nothing is drawn over it; each piece becomes an outline that only places its hit glow. **Outlines** shows where every piece is.
 - **Undo / Redo**: step back and forward through your changes (Ctrl+Z / Ctrl+Y).
 - **Reset**: go back to the standard kit layout. **Presets…** offers other starting layouts, such as *Example: 7 cymbals, tom rims as cymbals*. Both can be undone.
 - Click the **i** button for these tips at any time.
 
 ![Example preset with the hit glows shown](images/creator_example_lit.png)
+
+Cable links for **SPLIT** are set on **Tools → Kit layout** (see [SPLIT](#split-two-pads-on-one-cable)) and are saved together with this layout.
 
 When it looks right, click **Save for patching**. The patcher will then use this layout. **Save layout file…** keeps a copy on disk, so you can share it or load it later.
 
@@ -131,9 +144,9 @@ The patcher checks that your files are the genuine v1.5 files. It patches them a
 3. Connect USB to the PC.
 4. In the updater folder, run **`Alesis Strike Firmware Updater.exe`** and follow its steps. It flashes both the main app and the trigger firmware.
 5. **Do not touch the power or the cable until it says it has finished.**
-6. Restart the module. You should see **MOD 0.9.2 BETA** at the top right of the home screen.
+6. Restart the module. You should see **MOD 0.9.4 BETA** at the top right of the home screen.
 
-![Kit screen with the MOD label (illustration)](images/illus_kitscreen.png)
+![Kit screen with the MOD 0.9.4 BETA label (simulator picture, Example: 7 cymbals layout)](images/module_kitscreen.png)
 
 ---
 
@@ -188,7 +201,7 @@ For a large kit on the SD card (around 200 MB), the box goes through these stage
 
 Prefer the factory loading screen? Untick **LOADING box** in the patcher and rebuild; everything else stays the same.
 
-Kits on the internal drive load much faster. The SD card speed (about 2 MB/s) is a hardware limit; a faster card does not help.
+Kits on the internal drive load a bit faster. The SD card speed (about 2 MB/s) is a hardware limit; a faster card does not help.
 
 ### Faster instrument changes (memory fix)
 The module has 200 MB of sample memory. In the stock firmware every instrument you select (even while just browsing in the instrument editor) is added to memory and nothing is removed. With a big kit, memory fills up after a few changes, and the module then **wipes everything and reloads the whole kit** (up to 2 minutes for a large SD-card kit, with soft hits missing meanwhile).
@@ -197,10 +210,95 @@ With this feature the module instead drops only the sounds the kit no longer use
 
 If the kit itself really is bigger than 200 MB, the module still shows "Kit is too large" as before.
 
+### Loading bar on the KITS list
+While a kit loads, the top right of the **KITS** list shows how many MB are left, loaded / total MB and a bar, so you can watch the kit load without going back to the home screen. (Selecting another kit starts a new load.) It needs the **LOADING box** option.
+
+![KITS list with the loading bar (simulator picture)](images/module_kits_loadbar.png)
+
+### >INT: copy an SD-card kit to the internal drive
+Kits on the internal drive load a bit faster than kits on the SD card. **>INT** copies an SD-card kit there on the module itself:
+
+1. Open the **KITS** list and press **USER** (the SD-card kits). Select the kit.
+2. Press **>INT** (F2), then **YES**.
+3. The screen shows which sound is being copied, MB copied and a bar. A large kit takes a few minutes. Don't switch off while it copies.
+4. When it says **Done**, press **FINISH**.
+
+![>INT key](images/module_int_key.png)
+![Copying (simulator picture)](images/module_int_copy.png)
+![Done (simulator picture)](images/module_int_done.png)
+
+- The kit appears under the **SD KITS** category of the internal (**PRESET**) kits. Its sounds go to `Samples/SD` and `Instruments/SD` on the internal drive.
+- Nothing on the SD card is changed. Sounds already on the internal drive (same name and size) are skipped, so if a copy stops, run it again to finish it.
+- A Strike Pro's internal drive has roughly 2 GB free for copied kits: about 8–10 kits, depending on their size.
+- Strike Companion can do the same over USB: **Copy to internal** in the Kit Editor.
+
 ### Kick Rim
 The kick input's ring (**K2H**) can now be chosen as its own pad on the **VOICE** page (with Note Chase) and on the **TRIGGER** page, for a kick with a rim switch or a second trigger.
 
 ![Kick Rim trigger page (photo)](images/module_kick_rim.jpg)
+
+### Trigger page keys: AUTO, BLEED, LIVE
+Each pad's trigger page now has **AUTO** (F3), **BLEED** (F4) and **LIVE** (F5).
+
+![Pad trigger page with the AUTO, BLEED and LIVE keys and SPLIT shown for a split Tom 1 (simulator picture)](images/module_trigger_keys.png)
+
+### Sensitivity past 99
+For pads that can't reach full velocity, the **SENSITIVITY** knob goes on past 99 to 127 (extra gain, up to about 8×). Values over 99 show in red. Settings up to 99 work as before.
+
+### LIVE threshold (F5)
+Loud stage sound (bass amps, monitors) can shake pads enough to trigger them. **LIVE** raises the threshold of every piezo pad by the same number of steps, without changing each pad's own THRESHOLD. Switch inputs are not changed. **0 = off**; when LIVE is on, the LIVE text on the page turns red. It is one setting for all kits and is saved with the trigger settings.
+
+![LIVE threshold page (simulator picture)](images/module_live.png)
+
+### AUTO pad calibration (F3)
+Select the pad on its trigger page and press **AUTO**. Follow the steps on screen:
+1. **QUIET**: keep still while it measures the pad's noise.
+2. **SOFT**: play about 10 soft ghost notes. The threshold goes just under your softest real hit.
+3. **HARD**: play about 10 normal loud hits. Sensitivity comes from a middle hit, not the loudest. Uneven hits ask for a few more.
+4. **XTALK**: hit every **other** pad on the kit. The pad's XTALK RECEIVE is set to block the pickups it measures.
+5. **DONE**: the screen shows the old and new SENSITIVITY, THRESHOLD, RETRIGGER, SEND and RECEIVE.
+
+AUTO won't be perfect: expect to tweak the values a little afterwards. If a pad feels wrong, run AUTO on it; it shows what it would change, so you can see if anything is way off. Press **UNDO** to put the old values back, or **SAVE** to keep them. Switch inputs keep their sensitivity and threshold. AUTO needs the **Trigger chip update** and **PC link** options.
+
+![AUTO finished (simulator picture with example values)](images/module_auto.png)
+
+### BLEED (F4)
+On a real kit, a hard hit on one drum makes others ring (snare wires buzz when you hit a tom). **BLEED** adds that back on purpose: hits on the selected pad also play the pads you choose, at 0–100 % of the hit's velocity.
+- The pad selected at the top (TRIG, or by hitting it with Note Chase) is the source.
+- The cursor buttons pick a row, the dial sets the %.
+- One set for all kits. Keep it with **SAVE → YES** (stored as `bleed.bin` on the internal drive).
+
+![BLEED page: Tom 1 head also plays the snare at 45 % and the Tom 1 rim at 20 % (simulator picture)](images/module_bleed.png)
+
+It isn't true mic bleed like a multi-miked drum VST (it plays the other pads' own sounds), but it adds some life to a dry kit. Remove unwanted crosstalk first (XTALK, or AUTO's XTALK step), then add the bleed you want here.
+
+### SPLIT: two pads on one cable
+A tom cable carries the head and the rim. Normally they are one pad: the louder zone wins. If you have plugged a separate pad into the rim input (for example a splash cymbal on the Tom 1 rim), **SPLIT** lets both play at the same time.
+1. In Strike Companion, open **Tools → Kit layout** and click the chain in the **Link** column of that cable. A broken chain = two separate pads.
+2. Open the **Kit Screen Creator**, click **Save for patching**, then build the firmware with **SPLIT** ticked.
+
+On the module, the pad TRIGGER page shows **SPLIT** in orange above PIEZO / SWITCH (in the INPUT TYPE box) when you select either input of a split cable. It needs the **Pad trigger page meters** option too. No SPLIT means the cable is linked.
+
+Bleed between the two pads is no longer locked out by the cable, so use XTALK or the threshold (Auto setup does this) if one triggers the other.
+
+### Layer velocity curves
+Each pad has two layers (A and B). Each layer can now have its own **VELOCITY CURVE** on the **VOICE → VEL** page, or in Strike Companion's Kit Editor (*Layer curve*). For example, give layer B an Exp curve so a "crack" sample only fades in on hard hits. Off = normal.
+
+### Hi-hat stomp filter
+Part of the **Pad meters** option. When you close the pedal hard, the bow sensor can shake and play a soft bow note. A soft bow note (velocity 15 or less) 60–120 ms after a pedal chick is now muted.
+
+### Strike Companion: Kit layout and Auto setup
+**Tools → Kit layout** shows every cable, its inputs, what they light on the kit screen, and all the module's trigger settings in one table. **Receive from module** (then SysEx Send on the module) or **Open .syx**, edit, then **Save .syx** or **Send to module**. **Test link** checks that the module runs MOD FW with PC link.
+
+![Kit layout](images/companion_kit_layout.png)
+
+**Auto setup** (same page) works out trigger settings for the whole kit: receive your current settings and save a backup, do a 20-second noise check, hit each pad when asked, then **Work out settings**. Untick anything you don't want and **Apply to module**. **Undo** puts your old settings back.
+
+![Auto setup](images/companion_auto_setup.png)
+
+The **Live pad view** shows every hit as you play, with threshold, noise and crosstalk marked, and can send knob changes straight to the module. The **Crosstalk check** lists which pad shakes which. Both need MOD FW with **PC link** and the **Trigger chip update**.
+
+![Live pad view](images/companion_live_pads.png)
 
 ---
 
@@ -214,23 +312,25 @@ The kick input's ring (**K2H**) can now be chosen as its own pad on the **VOICE*
 | The updater does not see the module | Start the module holding **RECORD**, then connect USB. Try another USB port or cable. |
 | Something behaves strangely after flashing | Go back to stock ([section 7](#7-going-back-to-stock)), then report it ([section 11](#11-reporting-problems)). |
 | Hi-hat settings are gone after power-off | Press the module's **SAVE** button after changing them. |
+| Auto setup, Live pad view or AUTO gets no answer | Build with **PC link** and the **Trigger chip update**, and connect MIDI. **Test link** on Tools → Kit layout should say *Link OK*. Don't run these while flashing. |
+| A >INT copy stopped | Run it again on the same kit; sounds already copied are skipped. |
 | The kit screen looks like the stock one | You built without saving a layout in the Creator. That is the standard layout. Make one and click **Save for patching**, then rebuild. |
 
 ---
 
 ## 10. Known limits
 
-- Beta: only one hardware unit tested (Strike Pro, v1.5).
-- SD card kits still take as long to load as on stock firmware. The LOADING box only shows the progress.
+- Beta: only one hardware unit tested (Strike Pro, v1.5). Every feature has been tried on it, but not every combination.
+- SD card kits still take as long to load as on stock firmware. The LOADING box only shows the progress; copy big kits to the internal drive with **>INT** for faster loading.
 - Up to 23 hit glows on the kit screen.
-- Moving kits to the internal drive for faster loading is planned, but not included yet.
+- If you edit a copied kit and store it, the module saves it to the SD card (stock behaviour).
 
 ---
 
 ## 11. Reporting problems
 
 Open an issue on this GitHub repository. Include:
-- the MOD FW version (`0.9.2-beta`) and the Strike Companion version (shown at the top left, e.g. v1.57)
+- the MOD FW version (`0.9.4-beta`) and the Strike Companion version (shown at the top left, e.g. v1.58)
 - which features you built in
 - the md5 values shown after the build
 - your module (Strike Pro / Strike Pro SE) and what happened
