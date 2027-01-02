@@ -3,7 +3,7 @@
 A free, unofficial editor for the **Alesis Strike / Strike Pro** drum module that runs in your web browser.
 It is laid out like the Alesis Strike Editor and adds live MIDI tools, a practice mode, and a **firmware patcher** that builds **Strike MOD FW**, an unofficial firmware mod for the Strike Pro.
 
-**Current release:** Strike Companion **v1.58** · Strike MOD FW **0.9.4-beta**
+**Current release:** Strike Companion **v1.59** · Strike MOD FW **0.9.5-beta**
 
 > **Not affiliated with, endorsed by or supported by Alesis or inMusic.** Alesis and Strike are trademarks of their owners.
 > File formats were worked out independently, for compatibility. Use at your own risk and keep backups.
@@ -42,10 +42,11 @@ Features, each of which can be left out:
 - **LIVE threshold**: one knob raises every piezo pad's threshold against stage vibration
 - **AUTO pad calibration** on the module: 5 guided steps per pad, with UNDO
 - **BLEED**: a hit on one pad also plays chosen other pads (e.g. snare wires buzzing from a tom)
+- **HEAD / RIM balance**: one knob per dual-zone pad for hard head hits that play the rim, or rim hits that play the head
 - **Layer velocity curves**: a separate velocity curve for layers A and B
 - **Loading bar on the KITS list**
 - **>INT**: copy an SD-card kit to the internal drive on the module itself
-- "MOD 0.9.4 BETA" label on the home screen
+- "MOD 0.9.5 BETA" label on the home screen
 
 Step-by-step instructions: **[User Guide](docs/USER_GUIDE.md)**.
 
@@ -55,7 +56,9 @@ Step-by-step instructions: **[User Guide](docs/USER_GUIDE.md)**.
 | | |
 |---|---|
 | ![Kit screen](docs/images/module_kitscreen.png) | ![Pad trigger page keys](docs/images/module_trigger_keys.png) |
-| **Kit screen** with the MOD 0.9.4 BETA label (the *Example: 7 cymbals* layout) | **Pad trigger page**: AUTO, BLEED and LIVE keys, and SPLIT shown for a split cable |
+| **Kit screen** with the MOD 0.9.5 BETA label (the *Example: 7 cymbals* layout) | **Pad trigger page**: AUTO, BLEED and LIVE keys, and SPLIT shown for a split cable |
+| ![Pad trigger page with the H/R key](docs/images/module_trigger_keys_hr.png) | ![HEAD / RIM balance page](docs/images/module_hr.png) |
+| **Pad trigger page** of a dual-zone pad: **H/R** on F2 | **HEAD / RIM balance**: −10 … +10, 0 = stock |
 | ![AUTO calibration done](docs/images/module_auto.png) | ![BLEED page](docs/images/module_bleed.png) |
 | **AUTO**: the five steps, then old and new values | **BLEED**: which pads a hit also plays, and how loud |
 | ![LIVE threshold](docs/images/module_live.png) | ![KITS list loading bar](docs/images/module_kits_loadbar.png) |
@@ -69,7 +72,7 @@ Step-by-step instructions: **[User Guide](docs/USER_GUIDE.md)**.
 | ![LOADING box, red](docs/images/illus_loading_red.png) | ![LOADING box, blue](docs/images/illus_loading.png) |
 | **LOADING box**: red until the kit is playable | **Blue** once soft hits play; the box closes when the whole kit is loaded |
 
-Pictures marked *photo* are photos of the module. The 0.9.4 screens are from a screen simulator that runs the module's own drawing code with the patched firmware (some values are example data). The LOADING box pictures are illustrations drawn from the firmware's own layout and colours.
+Pictures marked *photo* are photos of the module. The 0.9.4 and 0.9.5 screens are from a screen simulator that runs the module's own drawing code with the patched firmware (some values are example data). The LOADING box pictures are illustrations drawn from the firmware's own layout and colours.
 
 ### Strike Companion
 | | |
@@ -122,8 +125,8 @@ This repository contains no Alesis firmware, software, samples or content. You n
 
 ## Versions
 
-- **Strike Companion** (the app): v1.58, shown at the top left of the app.
-- **Strike MOD FW** (the firmware mod it builds): 0.9.4-beta, shown on the module's home screen; 1.0.0 once it is stable. Based on Alesis firmware v1.5.
+- **Strike Companion** (the app): v1.59, shown at the top left of the app.
+- **Strike MOD FW** (the firmware mod it builds): 0.9.5-beta, shown on the module's home screen; 1.0.0 once it is stable. Based on Alesis firmware v1.5.
 
 See [CHANGELOG.md](CHANGELOG.md).
 

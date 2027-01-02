@@ -1,6 +1,6 @@
 # Strike MOD FW — User Guide
 
-**Strike MOD FW 0.9.4-beta** · built with **Strike Companion v1.58**
+**Strike MOD FW 0.9.5-beta** · built with **Strike Companion v1.59**
 
 Strike MOD FW is unofficial, community-made firmware for the **Alesis Strike Pro** drum module. It adds features to the official Alesis v1.5 firmware. You build it yourself from your own copy of the official v1.5 update files, in your web browser. Nothing is uploaded anywhere.
 
@@ -45,11 +45,12 @@ Strike MOD FW is unofficial, community-made firmware for the **Alesis Strike Pro
 | **LIVE threshold**: one knob raises every piezo pad's threshold | pad trigger page, **F5** | main app |
 | **AUTO pad calibration**: 5 guided steps per pad | pad trigger page, **F3** | main app + trigger |
 | **BLEED**: a hit also plays other pads you choose | pad trigger page, **F4** | main app |
+| **HEAD / RIM balance**: moves the line between head and rim notes | pad trigger page, **F2** (dual-zone pads) | main app + trigger |
 | **Layer velocity curves**: a separate curve for layers A and B | VOICE → VEL page | main app |
 | **Loading bar on the KITS list** | KITS list, top right | main app |
 | **>INT**: copy an SD-card kit to the internal drive | KITS list, USER view, **F2** | main app |
 | **Hi-hat stomp filter**: mutes the soft bow note a pedal chick can shake out | how the hi-hat plays | main app |
-| **MOD 0.9.4 BETA** label | home screen, top right | main app |
+| **MOD 0.9.5 BETA** label | home screen, top right | main app |
 
 You choose which features to build in. Each one can be left out.
 
@@ -144,9 +145,9 @@ The patcher checks that your files are the genuine v1.5 files. It patches them a
 3. Connect USB to the PC.
 4. In the updater folder, run **`Alesis Strike Firmware Updater.exe`** and follow its steps. It flashes both the main app and the trigger firmware.
 5. **Do not touch the power or the cable until it says it has finished.**
-6. Restart the module. You should see **MOD 0.9.4 BETA** at the top right of the home screen.
+6. Restart the module. You should see **MOD 0.9.5 BETA** at the top right of the home screen.
 
-![Kit screen with the MOD 0.9.4 BETA label (simulator picture, Example: 7 cymbals layout)](images/module_kitscreen.png)
+![Kit screen with the MOD 0.9.5 BETA label (simulator picture, Example: 7 cymbals layout)](images/module_kitscreen.png)
 
 ---
 
@@ -237,8 +238,8 @@ The kick input's ring (**K2H**) can now be chosen as its own pad on the **VOICE*
 
 ![Kick Rim trigger page (photo)](images/module_kick_rim.jpg)
 
-### Trigger page keys: AUTO, BLEED, LIVE
-Each pad's trigger page now has **AUTO** (F3), **BLEED** (F4) and **LIVE** (F5).
+### Trigger page keys: H/R, AUTO, BLEED, LIVE
+Each pad's trigger page now has **AUTO** (F3), **BLEED** (F4) and **LIVE** (F5). Dual-zone pads also get **H/R** (F2). On the hi-hat page, **PEDAL** is now on F1 only.
 
 ![Pad trigger page with the AUTO, BLEED and LIVE keys and SPLIT shown for a split Tom 1 (simulator picture)](images/module_trigger_keys.png)
 
@@ -271,6 +272,24 @@ On a real kit, a hard hit on one drum makes others ring (snare wires buzz when y
 ![BLEED page: Tom 1 head also plays the snare at 45 % and the Tom 1 rim at 20 % (simulator picture)](images/module_bleed.png)
 
 It isn't true mic bleed like a multi-miked drum VST (it plays the other pads' own sounds), but it adds some life to a dry kit. Remove unwanted crosstalk first (XTALK, or AUTO's XTALK step), then add the bleed you want here.
+
+### HEAD / RIM balance (F2)
+A dual-zone pad (snare, toms) sends the head and the rim on one cable, and the trigger chip decides which one you hit. On some pads hard head hits play the rim sound, or rim hits play the head sound. **H/R** moves that line for the selected pad:
+- **Minus** = fewer false RIM notes (hard head hits stop playing the rim).
+- **Plus** = fewer false HEAD notes (rim hits stop playing the head).
+- **0 = stock.** The dial goes from −10 to +10.
+
+Select the pad on its trigger page (head or rim, it is one setting for the pad) and press **H/R**. Play while you turn the knob, and use the smallest value that fixes the problem. Very high plus values can add a late second rim note after a hard head hit.
+
+It is one setting per pad for all kits, and it saves by itself about a second after you stop turning the knob, or when you press BACK (file `hrbal.bin` on the internal drive). Sensitivity and threshold are not changed.
+
+The key only shows on pads where the chip makes a head/rim choice: a **piezo** rim on a **linked** cable. A Switch rim, a SPLIT cable and single-zone pads have no H/R key. It needs the **Trigger chip update** option.
+
+If your pads already play head and rim correctly, leave it at 0: you won't hear a difference.
+
+![Snare trigger page with the H/R key (simulator picture)](images/module_trigger_keys_hr.png)
+
+![HEAD / RIM balance page (simulator picture with an example value)](images/module_hr.png)
 
 ### SPLIT: two pads on one cable
 A tom cable carries the head and the rim. Normally they are one pad: the louder zone wins. If you have plugged a separate pad into the rim input (for example a splash cymbal on the Tom 1 rim), **SPLIT** lets both play at the same time.
@@ -330,7 +349,7 @@ The **Live pad view** shows every hit as you play, with threshold, noise and cro
 ## 11. Reporting problems
 
 Open an issue on this GitHub repository. Include:
-- the MOD FW version (`0.9.4-beta`) and the Strike Companion version (shown at the top left, e.g. v1.58)
+- the MOD FW version (`0.9.5-beta`) and the Strike Companion version (shown at the top left, e.g. v1.59)
 - which features you built in
 - the md5 values shown after the build
 - your module (Strike Pro / Strike Pro SE) and what happened

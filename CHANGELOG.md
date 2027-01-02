@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.59 — with Strike MOD FW 0.9.5-beta (2027-01-02)
+
+**New firmware feature** (can be left out in the patcher):
+- **HEAD / RIM balance** (F2 on the pad TRIGGER page, shown as **H/R**): one knob per dual-zone pad, −10 … +10, 0 = stock. Minus = fewer false RIM notes (hard head hits that play the rim); plus = fewer false HEAD notes (rim hits that play the head). It moves the line the trigger chip already uses to choose between head and rim; sensitivity and threshold are not changed. One setting per pad for all kits, saved by itself (file `hrbal.bin` on the internal drive). The key only shows on pads it works on: piezo rims on linked cables (a Switch rim or a SPLIT cable has no head/rim choice). Needs the trigger chip update.
+- On the hi-hat page, **PEDAL** now uses F1 only (it used F1 + F2), to make room for H/R.
+- MOD label now reads "MOD 0.9.5 BETA".
+
+**Strike Companion**
+- Firmware patcher: the HEAD / RIM balance option.
+
 ## v1.58 — with Strike MOD FW 0.9.4-beta (2026-12-30)
 
 **New firmware features** (each can be left out in the patcher):
